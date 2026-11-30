@@ -1,0 +1,6 @@
+{
+  "name": "Apps Bazaar",
+  "description": "Smart Solution for a Better Tomorrow. Premium SMM Panel App + Website starting at ৳1,400.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

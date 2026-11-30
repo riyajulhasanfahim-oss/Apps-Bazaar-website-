@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-pink: #E60067;
+  --color-brand-pink-bright: #FF2485;
+  --color-brand-pink-deep: #B80052;
+  --color-brand-blush: #FFF2F8;
+  --color-brand-navy: #0D1438;
+  --color-brand-navy-deep: #080D26;
+  --color-brand-gold: #FFC700;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(62% 58% at 82% 24%, rgba(255, 36, 133, 0.22) 0%, rgba(255, 133, 192, 0.08) 48%, transparent 76%),
+    radial-gradient(50% 48% at 10% 18%, rgba(230, 0, 103, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #FFF0F7 0%, #FFF8FB 52%, #FFFFFF 100%);
+}
+
+.pink-cta-gradient {
+  background: linear-gradient(100deg, #FF2485 0%, #E60067 52%, #C20058 100%);
+}
+
+.pink-cta-gradient:hover {
+  background: linear-gradient(100deg, #FF3B92 0%, #EE056D 52%, #CE045F 100%);
+}
+
+.pink-banner-gradient {
+  background:
+    radial-gradient(48% 85% at 12% 20%, rgba(255, 142, 199, 0.35) 0%, transparent 65%),
+    radial-gradient(45% 80% at 88% 82%, rgba(13, 20, 56, 0.35) 0%, transparent 70%),
+    linear-gradient(112deg, #FF1F7D 0%, #E60067 48%, #A8004C 100%);
+}
+
+.navy-card-gradient {
+  background:
+    radial-gradient(60% 70% at 88% 12%, rgba(230, 0, 103, 0.28) 0%, transparent 68%),
+    linear-gradient(145deg, #121B4B 0%, #0D1438 56%, #080D26 100%);
+}
+
+.glow-pink {
+  box-shadow: 0 14px 36px -8px rgba(230, 0, 103, 0.36);
+}
+
+.glow-pink-soft {
+  box-shadow: 0 18px 45px -16px rgba(230, 0, 103, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

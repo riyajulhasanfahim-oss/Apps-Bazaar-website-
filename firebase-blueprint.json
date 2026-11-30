@@ -1,0 +1,578 @@
+{
+  "entities": {
+    "OrderRequest": {
+      "title": "OrderRequest",
+      "description": "A customer SMM Panel App + Website order and manual payment verification request.",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "description": "Unique Request ID matching the Firestore document ID.",
+          "minLength": 6,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "packageId": {
+          "type": "string",
+          "description": "Selected package identifier.",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Snapshot of selected package name at time of purchase.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "payableAmount": {
+          "type": "number",
+          "description": "Snapshot of payable amount in BDT at time of purchase."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "Customer primary mobile phone number.",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^(\\+?88)?01[3-9][0-9]{8}$"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "description": "Customer WhatsApp phone number.",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^(\\+?88)?01[3-9][0-9]{8}$"
+        },
+        "imoNumber": {
+          "type": "string",
+          "description": "Optional customer IMO phone number (empty string if omitted).",
+          "maxLength": 20
+        },
+        "paymentMethodId": {
+          "type": "string",
+          "description": "Manual payment provider identifier.",
+          "enum": ["bkash", "nagad", "rocket", "upay"]
+        },
+        "paymentMethodName": {
+          "type": "string",
+          "description": "Display name of the manual payment provider.",
+          "enum": ["bKash", "Nagad", "Rocket", "Upay"]
+        },
+        "destinationNumber": {
+          "type": "string",
+          "description": "Payment number shown to the customer during checkout.",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "senderMobileNumber": {
+          "type": "string",
+          "description": "Mobile number used by the customer to send payment.",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^(\\+?88)?01[3-9][0-9]{8}$"
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "Manual payment Transaction ID (TrxID).",
+          "minLength": 5,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "screenshotUrl": {
+          "type": "string",
+          "description": "Optional Firebase Storage download URL for the uploaded payment screenshot.",
+          "maxLength": 2048
+        },
+        "screenshotFileName": {
+          "type": "string",
+          "description": "Optional original filename of the uploaded payment screenshot.",
+          "maxLength": 180
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "Manual payment verification status.",
+          "enum": [
+            "Payment Verification Pending",
+            "Verified",
+            "Payment Rejected"
+          ]
+        },
+        "orderStatus": {
+          "type": "string",
+          "description": "Order lifecycle status.",
+          "enum": [
+            "Payment Verification Pending",
+            "Payment Rejected",
+            "Paid",
+            "Processing",
+            "Completed",
+            "Order Rejected"
+          ]
+        },
+        "adminNotes": {
+          "type": "string",
+          "description": "Internal admin verification or setup notes.",
+          "maxLength": 1000
+        },
+        "verifiedBy": {
+          "type": "string",
+          "description": "UID of admin who last updated verification.",
+          "maxLength": 128
+        },
+        "verifiedByEmail": {
+          "type": "string",
+          "description": "Email of admin who last updated verification.",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "requestId",
+        "packageId",
+        "packageName",
+        "payableAmount",
+        "customerName",
+        "mobileNumber",
+        "whatsappNumber",
+        "imoNumber",
+        "paymentMethodId",
+        "paymentMethodName",
+        "destinationNumber",
+        "senderMobileNumber",
+        "transactionId",
+        "screenshotUrl",
+        "screenshotFileName",
+        "paymentStatus",
+        "orderStatus",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Package": {
+      "title": "Package",
+      "description": "Admin-managed commercial package displayed on the public storefront and checkout.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "shortLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "priceAmount": {
+          "type": "number"
+        },
+        "features": {
+          "type": "array",
+          "description": "Up to 20 package feature bullets."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "shortLabel",
+        "description",
+        "priceAmount",
+        "features",
+        "imageUrl",
+        "enabled",
+        "featured",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WebsiteConfig": {
+      "title": "WebsiteConfig",
+      "description": "Public branding, hero copy, links, footer, and announcement notice managed by admins.",
+      "type": "object",
+      "properties": {
+        "websiteName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 2048 },
+        "bannerImageUrl": { "type": "string", "maxLength": 2048 },
+        "heroHeadline": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "heroDescription": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "imoNumber": { "type": "string", "maxLength": 40 },
+        "facebookUrl": { "type": "string", "maxLength": 500 },
+        "youtubeUrl": { "type": "string", "maxLength": 500 },
+        "footerDescription": { "type": "string", "maxLength": 400 },
+        "copyrightText": { "type": "string", "maxLength": 160 },
+        "announcementNotice": { "type": "string", "maxLength": 240 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "websiteName",
+        "logoUrl",
+        "bannerImageUrl",
+        "heroHeadline",
+        "heroDescription",
+        "tagline",
+        "whatsappNumber",
+        "imoNumber",
+        "facebookUrl",
+        "youtubeUrl",
+        "footerDescription",
+        "copyrightText",
+        "announcementNotice",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "PaymentSettings": {
+      "title": "PaymentSettings",
+      "description": "Admin-configured bKash, Nagad, Rocket, and Upay numbers, account types, enabled states, and instructions.",
+      "type": "object",
+      "properties": {
+        "bkashNumber": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "bkashAccountType": { "type": "string", "maxLength": 60 },
+        "bkashEnabled": { "type": "boolean" },
+        "bkashInstructions": { "type": "string", "maxLength": 800 },
+        "nagadNumber": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "nagadAccountType": { "type": "string", "maxLength": 60 },
+        "nagadEnabled": { "type": "boolean" },
+        "nagadInstructions": { "type": "string", "maxLength": 800 },
+        "rocketNumber": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "rocketAccountType": { "type": "string", "maxLength": 60 },
+        "rocketEnabled": { "type": "boolean" },
+        "rocketInstructions": { "type": "string", "maxLength": 800 },
+        "upayNumber": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "upayAccountType": { "type": "string", "maxLength": 60 },
+        "upayEnabled": { "type": "boolean" },
+        "upayInstructions": { "type": "string", "maxLength": 800 },
+        "isLiveNumbers": { "type": "boolean" },
+        "supportWhatsapp": { "type": "string", "maxLength": 40 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bkashNumber",
+        "bkashAccountType",
+        "bkashEnabled",
+        "bkashInstructions",
+        "nagadNumber",
+        "nagadAccountType",
+        "nagadEnabled",
+        "nagadInstructions",
+        "rocketNumber",
+        "rocketAccountType",
+        "rocketEnabled",
+        "rocketInstructions",
+        "upayNumber",
+        "upayAccountType",
+        "upayEnabled",
+        "upayInstructions",
+        "isLiveNumbers",
+        "supportWhatsapp",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "DeliveryNoticeConfig": {
+      "title": "DeliveryNoticeConfig",
+      "description": "Public delivery and setup notice displayed on confirmation and relevant storefront pages.",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "estimatedTime": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "enabled",
+        "title",
+        "estimatedTime",
+        "description",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "MessageTemplatesConfig": {
+      "title": "MessageTemplatesConfig",
+      "description": "Admin-only WhatsApp and customer communication message templates.",
+      "type": "object",
+      "properties": {
+        "orderConfirmation": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "paymentConfirmation": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "orderProcessing": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "orderCompleted": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderConfirmation",
+        "paymentConfirmation",
+        "orderProcessing",
+        "orderCompleted",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Authorized Apps Bazaar admin user record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt"]
+    },
+    "OrderTrackingRecord": {
+      "title": "OrderTrackingRecord",
+      "description": "Zero-PII order status lookup document keyed by SHA-256(requestId:normalizedPhone) for public order tracking.",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "packageName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "payableAmount": {
+          "type": "number"
+        },
+        "paymentMethodName": {
+          "type": "string",
+          "enum": ["bKash", "Nagad", "Rocket", "Upay"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": [
+            "Payment Verification Pending",
+            "Verified",
+            "Payment Rejected"
+          ]
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": [
+            "Payment Verification Pending",
+            "Payment Rejected",
+            "Paid",
+            "Processing",
+            "Completed",
+            "Order Rejected"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "requestId",
+        "packageName",
+        "payableAmount",
+        "paymentMethodName",
+        "paymentStatus",
+        "orderStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable admin audit log entry tracking payment verification, order status updates, package edits, and settings updates.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "Payment Approved",
+            "Payment Rejected",
+            "Order Status Changed",
+            "Package Created",
+            "Package Updated",
+            "Package Deleted",
+            "Payment Settings Updated",
+            "Website Settings Updated",
+            "Delivery Notice Updated",
+            "Message Templates Updated",
+            "Admin Account Updated"
+          ]
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["order", "package", "settings", "admin"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "targetLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "previousState": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "newState": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "adminUid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128
+        },
+        "adminEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "action",
+        "targetType",
+        "targetId",
+        "targetLabel",
+        "summary",
+        "previousState",
+        "newState",
+        "adminUid",
+        "adminEmail",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRequest" },
+      "description": "Customer order requests and manual payment verification records."
+    },
+    "/orderTracking/{trackingKey}": {
+      "schema": { "$ref": "#/entities/OrderTrackingRecord" },
+      "description": "Zero-PII hashed lookup records enabling customers to track only their own order using Request ID + Phone Number."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Append-only admin audit trail for payment verification, order status changes, package edits, and settings updates."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/Package" },
+      "description": "Admin-managed commercial packages. Public users may read enabled packages; only admins can write."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminAccount" },
+      "description": "Authorized admin accounts allowed to access the Admin Dashboard."
+    },
+    "/settings/websiteConfig": {
+      "schema": { "$ref": "#/entities/WebsiteConfig" },
+      "description": "Public website branding, hero content, contact numbers, social links, footer, and announcement notice."
+    },
+    "/settings/paymentConfig": {
+      "schema": { "$ref": "#/entities/PaymentSettings" },
+      "description": "Public checkout payment method configurations managed by admins."
+    },
+    "/settings/deliveryNotice": {
+      "schema": { "$ref": "#/entities/DeliveryNoticeConfig" },
+      "description": "Public delivery and setup time notice managed by admins."
+    },
+    "/settings/messageTemplates": {
+      "schema": { "$ref": "#/entities/MessageTemplatesConfig" },
+      "description": "Admin-only editable customer communication templates."
+    }
+  }
+}
