@@ -3,8 +3,10 @@ import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
+  ExternalLink,
   Eye,
   EyeOff,
+  KeyRound,
   Loader2,
   Lock,
   LogOut,
@@ -15,9 +17,11 @@ import {
 import {
   User,
   sendEmailVerification,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth';
+import firebaseConfig from '../../../firebase-applet-config.json';
 import { BrandLogo } from '../BrandLogo';
 import { auth } from '../../firebase';
 import { AUTHORIZED_ADMIN_EMAIL } from '../../services/orderService';
@@ -28,6 +32,9 @@ interface AdminLoginPageProps {
   onRecheckAuth: () => Promise<void>;
   onBackHome: () => void;
 }
+
+const FIREBASE_AUTH_PROVIDERS_URL = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/providers`;
+const FIREBASE_AUTH_USERS_URL = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/users`;
 
 export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
   pendingVerificationUser,
@@ -40,6 +47,10 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
   const [showPassword, setShowPassword] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [showSetupHint, setShowSetupHint] = useState(false);
+
+  const [sendingReset, setSendingReset] = useState(false);
+  const [resetSentMsg, setResetSentMsg] = useState<string | null>(null);
 
   const [sendingVerify, setSendingVerify] = useState(false);
   const [verifySentMsg, setVerifySentMsg] = useState<string | null>(null);
@@ -53,17 +64,22 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail || !password) {
       setErrorMsg('Please enter both your email address and password.');
+      setShowSetupHint(false);
       return;
     }
 
     // Strictly reject any email other than the single authorized admin email
     if (normalizedEmail !== AUTHORIZED_ADMIN_EMAIL) {
       setErrorMsg('Invalid email or password.');
+      setShowSetupHint(false);
       return;
     }
 
     setSigningIn(true);
     setErrorMsg(null);
+    setResetSentMsg(null);
+    setShowSetupHint(false);
+
     try {
       const credential = await signInWithEmailAndPassword(
         auth,
@@ -82,10 +98,19 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
           ? String((error as { code?: unknown }).code)
           : '';
 
-      if (code === 'auth/operation-not-allowed') {
+      if (
+        code === 'auth/operation-not-allowed' ||
+        code === 'auth/configuration-not-found'
+      ) {
         setErrorMsg(
-          'Email/Password login is not enabled yet in Firebase Console. Enable Email/Password under Authentication → Sign-in method, then add the admin account.'
+          'Firebase Console-এ এখনো Email/Password লগইন চালু করা হয়নি। নিচের লিংকে গিয়ে Email/Password চালু করুন এবং অ্যাকাউন্ট তৈরি করুন।'
         );
+        setShowSetupHint(true);
+      } else if (code === 'auth/user-disabled') {
+        setErrorMsg(
+          'This account is disabled. Please check your account status.'
+        );
+        setShowSetupHint(true);
       } else if (code === 'auth/too-many-requests') {
         setErrorMsg(
           'Too many failed login attempts. Please wait a few minutes and try again.'
@@ -94,9 +119,51 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
         setErrorMsg('Network error. Please check your internet connection.');
       } else {
         setErrorMsg('Invalid email or password.');
+        setShowSetupHint(true);
       }
     } finally {
       setSigningIn(false);
+    }
+  };
+
+  const handlePasswordReset = async () => {
+    if (sendingReset) return;
+    const normalizedEmail = email.trim().toLowerCase();
+    if (normalizedEmail !== AUTHORIZED_ADMIN_EMAIL) {
+      setErrorMsg(
+        'Enter your authorized email first to request a password reset link.'
+      );
+      return;
+    }
+    setSendingReset(true);
+    setErrorMsg(null);
+    setResetSentMsg(null);
+    try {
+      await sendPasswordResetEmail(auth, AUTHORIZED_ADMIN_EMAIL);
+      setResetSentMsg(
+        `If ${AUTHORIZED_ADMIN_EMAIL} is registered in Firebase Authentication, a password reset link has been sent to its inbox.`
+      );
+    } catch (error) {
+      const code =
+        typeof error === 'object' && error !== null && 'code' in error
+          ? String((error as { code?: unknown }).code)
+          : '';
+      if (
+        code === 'auth/operation-not-allowed' ||
+        code === 'auth/configuration-not-found'
+      ) {
+        setErrorMsg(
+          'Email/Password sign-in is not enabled in Firebase Console yet.'
+        );
+        setShowSetupHint(true);
+      } else if (code === 'auth/too-many-requests') {
+        setErrorMsg('Too many reset requests. Please try again in a few minutes.');
+      } else {
+        setErrorMsg('Could not send password reset email. Please check Firebase Console setup.');
+        setShowSetupHint(true);
+      }
+    } finally {
+      setSendingReset(false);
     }
   };
 
@@ -190,14 +257,12 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
               )}
             </div>
             <h1 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight">
-              {pendingVerificationUser
-                ? 'Verify Admin Email'
-                : 'Apps Bazaar Admin Login'}
+              {pendingVerificationUser ? 'Verify Email' : 'Sign In'}
             </h1>
             <p className="mt-1.5 text-xs sm:text-sm text-white/75 leading-relaxed">
               {pendingVerificationUser
-                ? 'Complete one-time email verification to unlock your Firestore Admin Dashboard.'
-                : 'Sign in with your authorized administrator email and password.'}
+                ? 'Complete one-time email verification to continue.'
+                : 'Enter your email and password to continue.'}
             </p>
           </div>
 
@@ -209,8 +274,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                     Signed in as {pendingVerificationUser.email}
                   </p>
                   <p className="leading-relaxed">
-                    For security, Firestore rules require this admin email to be
-                    verified once before accessing customer orders and settings.
+                    Please verify your email address once before continuing.
                   </p>
                 </div>
 
@@ -292,12 +356,60 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                   </div>
                 )}
 
+                {resetSentMsg && (
+                  <div className="flex items-start gap-2.5 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{resetSentMsg}</span>
+                  </div>
+                )}
+
+                {showSetupHint && (
+                  <div className="rounded-xl bg-[#FFF7FB] border border-[#F2CCE0] p-3.5 text-xs text-[#4A5275] space-y-2">
+                    <p className="font-bold text-[#0D1438]">
+                      প্রথমবার লগইন হচ্ছে না? নিচের ২টি ধাপ নিশ্চিত করুন:
+                    </p>
+                    <ol className="list-decimal pl-4 space-y-1 leading-relaxed">
+                      <li>
+                        Firebase Console-এ{' '}
+                        <strong className="text-[#0D1438]">
+                          Email/Password
+                        </strong>{' '}
+                        চালু (Enable) করা আছে।
+                      </li>
+                      <li>
+                        <strong className="text-[#0D1438]">Users</strong> ট্যাবে
+                        আপনার ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্টটি Add করা আছে।
+                      </li>
+                    </ol>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <a
+                        href={FIREBASE_AUTH_PROVIDERS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#0D1438] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#192352]"
+                      >
+                        <span>1. Enable Email/Password</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                      <a
+                        href={FIREBASE_AUTH_USERS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E60067] bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#E60067] hover:bg-[#FFF0F6]"
+                      >
+                        <span>2. Add User</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  </div>
+                )}
+
                 <div>
                   <label
-                    htmlFor="admin-email"
+                    htmlFor="login-email"
                     className="block text-xs font-bold text-[#0D1438] mb-1.5"
                   >
-                    Admin Email
+                    Email
                   </label>
                   <div className="relative">
                     <Mail
@@ -305,7 +417,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                       aria-hidden="true"
                     />
                     <input
-                      id="admin-email"
+                      id="login-email"
                       type="email"
                       required
                       autoComplete="username"
@@ -314,26 +426,39 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                         setEmail(e.target.value);
                         if (errorMsg) setErrorMsg(null);
                       }}
-                      placeholder="Enter admin email"
+                      placeholder="Enter email"
                       className="w-full rounded-xl border border-[#E5CEDC] bg-[#FFFBFD] pl-10 pr-3.5 py-3 text-sm text-[#0D1438] placeholder:text-[#9AA1BE] focus:border-[#E60067] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E60067]/15"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="admin-password"
-                    className="block text-xs font-bold text-[#0D1438] mb-1.5"
-                  >
-                    Password
-                  </label>
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <label
+                      htmlFor="login-password"
+                      className="block text-xs font-bold text-[#0D1438]"
+                    >
+                      Password
+                    </label>
+                    <button
+                      type="button"
+                      onClick={handlePasswordReset}
+                      disabled={sendingReset}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E60067] hover:underline disabled:opacity-60 cursor-pointer"
+                    >
+                      <KeyRound className="w-3 h-3" aria-hidden="true" />
+                      <span>
+                        {sendingReset ? 'Sending...' : 'Reset Password'}
+                      </span>
+                    </button>
+                  </div>
                   <div className="relative">
                     <Lock
                       className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7D85A8]"
                       aria-hidden="true"
                     />
                     <input
-                      id="admin-password"
+                      id="login-password"
                       type={showPassword ? 'text' : 'password'}
                       required
                       autoComplete="current-password"
@@ -342,7 +467,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                         setPassword(e.target.value);
                         if (errorMsg) setErrorMsg(null);
                       }}
-                      placeholder="Enter admin password"
+                      placeholder="Enter password"
                       className="w-full rounded-xl border border-[#E5CEDC] bg-[#FFFBFD] pl-10 pr-11 py-3 text-sm text-[#0D1438] placeholder:text-[#9AA1BE] focus:border-[#E60067] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E60067]/15"
                     />
                     <button
@@ -376,7 +501,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                       <span>Signing In...</span>
                     </>
                   ) : (
-                    <span>Login to Admin Panel</span>
+                    <span>Sign In</span>
                   )}
                 </button>
 
@@ -386,8 +511,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                     aria-hidden="true"
                   />
                   <p className="leading-relaxed">
-                    Restricted Admin Portal. Only the authorized administrator
-                    email and password can access this dashboard.
+                    Authorized account access only.
                   </p>
                 </div>
               </form>

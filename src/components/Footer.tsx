@@ -122,16 +122,17 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Clean Bottom Copyright Row */}
-        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-white/60">
-          <p>{websiteConfig.copyrightText}</p>
-          {onOpenAdmin && (
+        <div className="pt-5 flex items-center justify-center sm:justify-start text-center sm:text-left text-xs text-white/60">
+          {onOpenAdmin ? (
             <button
               type="button"
               onClick={onOpenAdmin}
-              className="min-h-[36px] inline-flex items-center text-white/55 hover:text-[#FF7AB6] transition-colors cursor-pointer"
+              className="text-xs text-white/60 focus:outline-none select-none"
             >
-              Admin Portal
+              {websiteConfig.copyrightText}
             </button>
+          ) : (
+            <p>{websiteConfig.copyrightText}</p>
           )}
         </div>
       </div>

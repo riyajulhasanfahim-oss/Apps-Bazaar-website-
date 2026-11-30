@@ -34,9 +34,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackHome }) => {
       setCheckingRole(false);
       setIsAuthorizedAdmin(false);
       setCurrentUser(null);
-      setSessionNotice(
-        'Access denied. Only the authorized administrator account can log in.'
-      );
+      setSessionNotice('Access denied.');
       try {
         await signOut(auth);
       } catch {
@@ -98,7 +96,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackHome }) => {
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#080D26] text-white p-6">
         <Loader2 className="w-8 h-8 animate-spin text-[#FF2485] mb-3" />
         <p className="text-sm font-semibold text-white/80">
-          Verifying administrator access...
+          Verifying access...
         </p>
       </div>
     );
