@@ -755,10 +755,7 @@ export const OrderCheckoutPage: React.FC<OrderCheckoutPageProps> = ({
                       </>
                     ) : (
                       <>
-                        <span>
-                          Confirm Order &mdash;{' '}
-                          {formatBdt(selectedPackage.priceAmount)}
-                        </span>
+                        <span>Confirm Order &mdash; ৳1,500</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </>
                     )}
