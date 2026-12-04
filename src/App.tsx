@@ -186,7 +186,7 @@ function AppsBazaarRouter() {
           >
             <ShoppingCart className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>
-              Buy Now &mdash; ৳
+              Advance Now &mdash; ৳
               {featuredPackage.priceAmount.toLocaleString('en-US')}
             </span>
           </button>

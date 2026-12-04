@@ -110,14 +110,14 @@ export const DEFAULT_WEBSITE_CONFIG: WebsiteConfig = {
   bannerImageUrl: '',
   heroHeadline: 'Grow Your Business with Apps Bazaar',
   heroDescription:
-    'Fast, secure SMM Panel Android App & Website — ready to launch.',
+    'Online Multiplayer Ludo Game App & Website — play with friends via link, with Member & Admin control.',
   tagline: BRAND.tagline,
   whatsappNumber: BRAND.whatsappPlaceholder,
   imoNumber: '',
   facebookUrl: '',
   youtubeUrl: '',
   footerDescription:
-    'Launch a complete, commercial-grade SMM Panel Android App and Website. Built for smooth mobile experiences and dependable setup support.',
+    'Launch a complete Online Multiplayer Ludo Game App and Website with Member & Admin controls, shareable invite links, and wallet management.',
   copyrightText: '© 2026 Apps Bazaar. All rights reserved.',
   announcementNotice: '',
 };
@@ -641,7 +641,7 @@ function mapPackageDoc(
     name: String(d.name ?? ''),
     shortLabel: String(d.shortLabel ?? ''),
     description: String(d.description ?? ''),
-    priceAmount: Number(d.priceAmount ?? 1400),
+    priceAmount: Number(d.priceAmount ?? 3000),
     features: rawFeatures,
     imageUrl: String(d.imageUrl ?? ''),
     enabled: Boolean(d.enabled),

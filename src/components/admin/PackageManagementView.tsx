@@ -41,8 +41,8 @@ const EMPTY_DRAFT = (nextOrder: number): PackageDraft => ({
   name: '',
   shortLabel: '',
   description: '',
-  priceAmount: '1400',
-  features: ['Branded Android App + Website', 'SMM Panel Included'],
+  priceAmount: '3000',
+  features: ['Branded Android App + Website', 'Member & Admin Modes Included'],
   imageUrl: '',
   enabled: true,
   featured: false,
@@ -151,7 +151,7 @@ export const PackageManagementView: React.FC = () => {
       name: draft.name.trim(),
       shortLabel: draft.shortLabel.trim() || draft.name.trim().slice(0, 40),
       description:
-        draft.description.trim() || 'Complete Apps Bazaar SMM Panel package.',
+        draft.description.trim() || 'Complete Apps Bazaar Ludo Game App + Website package.',
       priceAmount: Math.round(parsedPrice),
       features: draft.features.map((f) => f.trim()).filter(Boolean),
       imageUrl: draft.imageUrl.trim(),
@@ -328,7 +328,7 @@ export const PackageManagementView: React.FC = () => {
                 type="text"
                 required
                 maxLength={120}
-                placeholder="e.g., SMM Panel App + Website (Starter)"
+                placeholder="e.g., Ludo Game App + Website (Starter)"
                 value={draft.name}
                 onChange={(e) =>
                   setDraft((prev) => ({ ...prev, name: e.target.value }))

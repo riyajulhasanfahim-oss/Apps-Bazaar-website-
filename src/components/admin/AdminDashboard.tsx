@@ -43,7 +43,7 @@ const SECTION_META: Record<AdminSectionId, { title: string; subtitle: string }> 
   },
   'all-requests': {
     title: 'All Customer Requests',
-    subtitle: 'Complete list of submitted SMM Panel App + Website requests from Cloud Firestore.',
+    subtitle: 'Complete list of submitted Ludo Game App + Website requests from Cloud Firestore.',
   },
   'pending-requests': {
     title: 'Pending Requests',
@@ -63,7 +63,7 @@ const SECTION_META: Record<AdminSectionId, { title: string; subtitle: string }> 
   },
   'completed-orders': {
     title: 'Completed Orders',
-    subtitle: 'Successfully delivered SMM Panel App + Website packages.',
+    subtitle: 'Successfully delivered Ludo Game App + Website packages.',
   },
   'rejected-orders': {
     title: 'Rejected Orders',
@@ -83,7 +83,7 @@ const SECTION_META: Record<AdminSectionId, { title: string; subtitle: string }> 
   },
   'package-management': {
     title: 'Package Management',
-    subtitle: 'Create, update, enable, disable, or feature SMM Panel App + Website packages.',
+    subtitle: 'Create, update, enable, disable, or feature Ludo Game App + Website packages.',
   },
   'payment-settings': {
     title: 'Payment Settings',

@@ -1,20 +1,23 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  Bell,
   CheckCircle2,
+  Copy,
+  Gamepad2,
+  Link2,
   Menu,
   PlusCircle,
+  Shield,
+  Users,
   Wallet,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   BRAND,
+  GAME_HIGHLIGHT_GROUPS,
   PackageSelection,
   PlatformItem,
-  SMM_PLATFORMS,
 } from '../data/content';
-import { PlatformIcon } from './SocialIcons';
 import { BRAND_LOGO_ASSET } from './BrandLogo';
 
 interface SmmPanelPreviewProps {
@@ -23,21 +26,39 @@ interface SmmPanelPreviewProps {
 
 type MobileScreenTab = 'panel' | 'dashboard' | 'transactions';
 
-const SAMPLE_TRANSACTIONS = [
-  { label: 'Wallet Top-up', meta: 'Manual · Verified', amount: '+৳500.00', positive: true },
-  { label: 'Instagram Order', meta: '1K Likes · Demo', amount: '-৳35.00', positive: false },
-  { label: 'YouTube Order', meta: '1K Views · Demo', amount: '-৳140.00', positive: false },
-  { label: 'Wallet Top-up', meta: 'Manual · Verified', amount: '+৳300.00', positive: true },
+const SAMPLE_HISTORY = [
+  { label: 'Won vs Rakib', meta: '2 hours ago · 4-Player', amount: '+150 Coins', positive: true },
+  { label: 'In-App Bonus', meta: 'Daily Reward · Credited', amount: '+50 Coins', positive: true },
+  { label: 'Lost vs Sohan', meta: '3 hours ago · Friendly', amount: '-50 Coins', positive: false },
+  { label: 'Room Link Match', meta: 'Invite Join · Completed', amount: '+100 Coins', positive: true },
 ];
 
 export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) => {
-  const [selectedPlatformId, setSelectedPlatformId] =
-    useState<PlatformItem['id']>('instagram');
+  const [selectedFeatureId, setSelectedFeatureId] =
+    useState<PlatformItem['id']>('multiplayer');
   const [mobileScreen, setMobileScreen] = useState<MobileScreenTab>('panel');
   const [walletDemoNote, setWalletDemoNote] = useState(false);
 
-  const selectedPlatform =
-    SMM_PLATFORMS.find((p) => p.id === selectedPlatformId) ?? SMM_PLATFORMS[0];
+  const selectedFeature =
+    GAME_HIGHLIGHT_GROUPS.find((p) => p.id === selectedFeatureId) ??
+    GAME_HIGHLIGHT_GROUPS[0];
+
+  const getGroupIcon = (id: PlatformItem['id']) => {
+    switch (id) {
+      case 'multiplayer':
+        return <Users className="w-4 h-4" />;
+      case 'invite':
+        return <Link2 className="w-4 h-4" />;
+      case 'modes':
+        return <Shield className="w-4 h-4" />;
+      case 'controls':
+        return <Gamepad2 className="w-4 h-4" />;
+      case 'history':
+        return <Copy className="w-4 h-4" />;
+      case 'wallet':
+        return <Wallet className="w-4 h-4" />;
+    }
+  };
 
   return (
     <section
@@ -54,34 +75,34 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
           {/* Left Column: Copy & Platform Overview */}
           <div className="lg:col-span-5">
             <p className="text-xs sm:text-sm font-semibold text-[#C20058] mb-2">
-              SMM Panel Preview &middot; Interactive UI
+              App &amp; Website Preview &middot; Interactive UI
             </p>
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0D1438] leading-tight [text-wrap:balance]">
-              Powerful SMM Panel Built Inside{' '}
+              Complete Multiplayer Ludo Experience Inside{' '}
               <span className="bg-gradient-to-r from-[#FF2485] to-[#C20058] bg-clip-text text-transparent">
                 Apps Bazaar
               </span>
             </h2>
             <p className="mt-3 sm:mt-4 text-sm sm:text-base text-[#4A5275] leading-relaxed">
-              Give your customers a clean, modern mobile dashboard where they
-              can explore services across major social platforms, check rates,
-              and track wallet transactions effortlessly.
+              Launch a vibrant online Ludo game app and website where friends
+              join instantly via shared links with no room codes, managed by
+              clean Member &amp; Admin controls.
             </p>
 
-            {/* Interactive Platform Quick Selector Legend (horizontal swipe strip on mobile) */}
+            {/* Interactive Feature Selector */}
             <div className="mt-5 sm:mt-6">
               <p className="text-xs font-semibold text-[#646B8E] mb-2.5">
-                Tap any platform to preview sample demo services in the phone:
+                Tap any module below to preview app capabilities:
               </p>
               <div className="flex sm:flex-wrap gap-2 overflow-x-auto pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible no-scrollbar">
-                {SMM_PLATFORMS.map((platform) => {
-                  const active = platform.id === selectedPlatform.id;
+                {GAME_HIGHLIGHT_GROUPS.map((group) => {
+                  const active = group.id === selectedFeature.id;
                   return (
                     <button
-                      key={platform.id}
+                      key={group.id}
                       type="button"
                       onClick={() => {
-                        setSelectedPlatformId(platform.id);
+                        setSelectedFeatureId(group.id);
                         setMobileScreen('panel');
                       }}
                       className={`min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 rounded-xl px-3.5 sm:px-3 py-2 text-xs font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#E60067] ${
@@ -90,8 +111,8 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                           : 'bg-white border border-[#F0D5E4] text-[#1D244B] hover:border-[#E60067]'
                       }`}
                     >
-                      <PlatformIcon platform={platform.id} className="w-3.5 h-3.5" />
-                      <span>{platform.name}</span>
+                      {getGroupIcon(group.id)}
+                      <span>{group.name}</span>
                     </button>
                   );
                 })}
@@ -100,9 +121,9 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
 
             <ul className="mt-6 space-y-2.5">
               {[
-                'Instagram, Facebook, YouTube, TikTok, Telegram & LinkedIn ready',
-                'Clean BDT pricing display & instant category browsing',
-                'Dedicated user wallet balance and transaction log screens',
+                'Online multiplayer Ludo rooms with chat & emoji reactions',
+                'Invite friends via direct link — zero Room Code needed',
+                'Member & Admin modes with full control, wallet & match history',
               ].map((point) => (
                 <li
                   key={point}
@@ -124,12 +145,12 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                   onBuyNow({
                     name: BRAND.product,
                     price: BRAND.startingPrice,
-                    source: 'SMM Panel Preview CTA',
+                    source: 'App Preview CTA',
                   })
                 }
                 className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-full pink-cta-gradient px-7 py-3.5 text-sm sm:text-base font-bold text-white glow-pink transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E60067]"
               >
-                <span>Order Your SMM Panel</span>
+                <span>Advance Now &mdash; {BRAND.startingPrice}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
@@ -146,9 +167,9 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
               >
                 {(
                   [
-                    { id: 'panel', label: 'SMM Panel' },
-                    { id: 'dashboard', label: 'Dashboard' },
-                    { id: 'transactions', label: 'Transactions' },
+                    { id: 'panel', label: 'Game Hub' },
+                    { id: 'dashboard', label: 'Admin Mode' },
+                    { id: 'transactions', label: 'History' },
                   ] as const
                 ).map((tab) => (
                   <button
@@ -170,7 +191,7 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
             </div>
 
             <div className="relative flex items-center justify-center py-2">
-              {/* LEFT SIDE PHONE: Dashboard Overview (Visible on xl+ or when 'dashboard' selected on mobile) */}
+              {/* LEFT SIDE PHONE: Admin Control Overview */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -183,35 +204,35 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                 <div className="rounded-[34px] bg-[#0D1438] p-2.5 shadow-[0_24px_50px_-20px_rgba(13,20,56,0.45)] ring-1 ring-white/15">
                   <div className="overflow-hidden rounded-[26px] bg-white">
                     <div className="bg-[#0D1438] px-4 py-3.5 text-white flex items-center justify-between">
-                      <span className="font-display text-sm font-bold">Dashboard</span>
+                      <span className="font-display text-sm font-bold">Admin Mode</span>
                       <Menu className="w-4 h-4 text-white/75" aria-hidden="true" />
                     </div>
                     <div className="p-3.5 space-y-3 bg-[#FFFBFD]">
                       <div className="rounded-2xl bg-gradient-to-br from-[#F0F7FF] to-[#FFF2F8] border border-[#EED7E5] p-3">
                         <p className="text-[10px] font-semibold text-[#60688C]">
-                          Sample Balance
+                          Active Members
                         </p>
                         <p className="font-display text-lg font-extrabold text-[#0D1438] tabular-nums">
-                          ৳12,450.00
+                          1,250+
                         </p>
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <div className="rounded-xl bg-white border border-[#F2DCE8] p-2.5">
-                          <p className="text-[10px] text-[#666E91]">Orders</p>
+                          <p className="text-[10px] text-[#666E91]">Rooms</p>
                           <p className="font-display text-sm font-extrabold text-[#0D1438] tabular-nums">
-                            348
+                            Live
                           </p>
                         </div>
                         <div className="rounded-xl bg-white border border-[#F2DCE8] p-2.5">
-                          <p className="text-[10px] text-[#666E91]">Services</p>
+                          <p className="text-[10px] text-[#666E91]">Modes</p>
                           <p className="font-display text-sm font-extrabold text-[#E60067] tabular-nums">
-                            6 Apps
+                            2 Roles
                           </p>
                         </div>
                       </div>
                       <div className="rounded-xl bg-white border border-[#F2DCE8] p-2.5">
                         <p className="text-[10px] font-semibold text-[#5C6488] mb-2">
-                          Order Activity (Demo)
+                          Daily Match Activity
                         </p>
                         <div className="flex items-end gap-1.5 h-16" aria-hidden="true">
                           {[35, 52, 46, 70, 62, 85, 95].map((h, i) => (
@@ -228,7 +249,7 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                 </div>
               </motion.div>
 
-              {/* CENTER HERO PHONE: Interactive SMM Panel User Dashboard */}
+              {/* CENTER HERO PHONE: Interactive Ludo App Hub */}
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -261,7 +282,7 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                             Apps Bazaar
                           </p>
                           <p className="text-[10px] font-semibold text-[#C20058] mt-0.5 leading-none">
-                            SMM Panel
+                            Ludo Game App
                           </p>
                         </div>
                       </div>
@@ -269,7 +290,7 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                         className="flex h-7 w-7 items-center justify-center rounded-full bg-white border border-[#F1D5E4] text-[#0D1438]"
                         aria-hidden="true"
                       >
-                        <Bell className="w-3.5 h-3.5" />
+                        <Gamepad2 className="w-3.5 h-3.5" />
                       </span>
                     </div>
 
@@ -278,26 +299,26 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                       {/* Dark Navy Promo Banner inside phone */}
                       <div className="rounded-2xl navy-card-gradient p-3.5 text-white">
                         <p className="font-display text-sm font-bold leading-snug">
-                          Grow Your Social Media Presence Today
+                          Play Online Ludo With Friends
                         </p>
                         <p className="mt-1 text-[11px] text-white/75">
-                          Select any platform below to preview sample services.
+                          Create a room, share invite link, and play together.
                         </p>
                       </div>
 
-                      {/* 6 Popular Platforms Grid */}
+                      {/* 6 Feature Modules Grid */}
                       <div>
                         <p className="text-[11px] font-bold text-[#0D1438] mb-2">
-                          Popular Platforms
+                          Key App Features
                         </p>
                         <div className="grid grid-cols-3 gap-2">
-                          {SMM_PLATFORMS.map((platform) => {
-                            const isSelected = platform.id === selectedPlatform.id;
+                          {GAME_HIGHLIGHT_GROUPS.map((group) => {
+                            const isSelected = group.id === selectedFeature.id;
                             return (
                               <button
-                                key={platform.id}
+                                key={group.id}
                                 type="button"
-                                onClick={() => setSelectedPlatformId(platform.id)}
+                                onClick={() => setSelectedFeatureId(group.id)}
                                 className={`flex flex-col items-center justify-center rounded-xl p-2 text-center transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E60067] ${
                                   isSelected
                                     ? 'bg-[#FFF0F7] ring-2 ring-[#E60067] shadow-xs'
@@ -305,15 +326,12 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                                 }`}
                               >
                                 <span
-                                  className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${platform.accentBg} text-white mb-1`}
+                                  className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${group.accentBg} text-white mb-1`}
                                 >
-                                  <PlatformIcon
-                                    platform={platform.id}
-                                    className="w-4 h-4"
-                                  />
+                                  {getGroupIcon(group.id)}
                                 </span>
                                 <span className="text-[10px] font-bold text-[#0D1438] leading-tight whitespace-nowrap">
-                                  {platform.name}
+                                  {group.name}
                                 </span>
                               </button>
                             );
@@ -321,32 +339,32 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                         </div>
                       </div>
 
-                      {/* Live Service Preview for Selected Platform */}
+                      {/* Live Preview for Selected Module */}
                       <div className="rounded-2xl bg-[#FFF9FC] border border-[#F3DCE9] p-2.5">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-[11px] font-bold text-[#0D1438]">
-                            {selectedPlatform.name} Sample Rates
+                            {selectedFeature.name} Highlights
                           </span>
                           <span className="text-[10px] font-semibold text-[#C20058]">
-                            Demo UI
+                            Included
                           </span>
                         </div>
                         <div className="space-y-1.5">
-                          {selectedPlatform.services.map((service) => (
+                          {selectedFeature.services.map((item) => (
                             <div
-                              key={service.name}
+                              key={item.name}
                               className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 border border-[#F5E4EE]"
                             >
                               <div className="min-w-0">
                                 <p className="text-[11px] font-semibold text-[#0D1438] truncate">
-                                  {service.name}
+                                  {item.name}
                                 </p>
                                 <p className="text-[10px] text-[#6A7194]">
-                                  {service.delivery}
+                                  {item.delivery}
                                 </p>
                               </div>
                               <span className="text-[11px] font-extrabold text-[#E60067] tabular-nums whitespace-nowrap shrink-0">
-                                {service.rate}
+                                {item.rate}
                               </span>
                             </div>
                           ))}
@@ -362,10 +380,10 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                             </span>
                             <div>
                               <p className="text-[10px] text-white/80 leading-none">
-                                Demo Balance
+                                In-App Wallet
                               </p>
                               <p className="font-display text-sm font-extrabold tabular-nums mt-0.5 leading-none">
-                                ৳0.00
+                                1,250 Coins
                               </p>
                             </div>
                           </div>
@@ -375,13 +393,12 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                             className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#0D1438] hover:bg-[#FFF0F7] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                           >
                             <PlusCircle className="w-3.5 h-3.5 text-[#E60067]" aria-hidden="true" />
-                            <span>Add Funds</span>
+                            <span>Bonus</span>
                           </button>
                         </div>
                         {walletDemoNote && (
                           <p className="mt-2 pt-2 border-t border-white/15 text-[10px] text-white/90">
-                            Preview only — your live app supports manual bKash,
-                            Nagad, or Rocket fund verification.
+                            Supports player wallet balances, in-app bonus rewards, and admin verification.
                           </p>
                         )}
                       </div>
@@ -390,7 +407,7 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                 </div>
               </motion.div>
 
-              {/* RIGHT SIDE PHONE: Transactions Log (Visible on xl+ or when 'transactions' selected on mobile) */}
+              {/* RIGHT SIDE PHONE: Game History Log */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -404,12 +421,12 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                   <div className="overflow-hidden rounded-[26px] bg-white">
                     <div className="bg-[#0D1438] px-4 py-3.5 text-white flex items-center justify-between">
                       <span className="font-display text-sm font-bold">
-                        Transactions
+                        Game History
                       </span>
                       <Menu className="w-4 h-4 text-white/75" aria-hidden="true" />
                     </div>
                     <div className="p-3 space-y-2 bg-[#FFFBFD]">
-                      {SAMPLE_TRANSACTIONS.map((tx, idx) => (
+                      {SAMPLE_HISTORY.map((tx, idx) => (
                         <div
                           key={idx}
                           className="flex items-center justify-between gap-2 rounded-xl bg-white border border-[#F3DCE8] px-2.5 py-2.5"

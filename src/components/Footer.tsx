@@ -107,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href={formatWhatsAppUrl(
                     websiteConfig.whatsappNumber,
-                    `Hello ${websiteConfig.websiteName}, I would like to inquire about your SMM Panel App + Website package.`
+                    `Hello ${websiteConfig.websiteName}, I would like to inquire about your Ludo Game App + Website package.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

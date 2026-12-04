@@ -58,7 +58,7 @@ service cloud.firestore {
     }
 
     function isDefaultPackageAndAmount(packageId, payableAmount) {
-      return (packageId == 'starter-smm-bundle' && payableAmount == 1400)
+      return (packageId == 'starter-smm-bundle' && payableAmount == 3000)
         || (packageId == 'pro-growth-bundle' && payableAmount == 2200)
         || (packageId == 'business-launch-suite' && payableAmount == 3200);
     }

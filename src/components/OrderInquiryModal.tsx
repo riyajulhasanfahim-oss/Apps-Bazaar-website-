@@ -105,9 +105,9 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
 
               <div className="space-y-2 text-sm text-[#434B6E]">
                 <p>
-                  This <strong>Buy Now</strong> action is cleanly wired and
+                  This <strong>Advance Now</strong> action is cleanly wired and
                   ready to connect to your order &amp; manual payment submission
-                  form in the next development phase.
+                  form.
                 </p>
                 <ul className="pt-1 space-y-1.5 text-xs sm:text-sm text-[#1D244B]">
                   <li className="flex items-center gap-2">
@@ -115,7 +115,7 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
                       className="w-4 h-4 text-[#E60067] shrink-0"
                       aria-hidden="true"
                     />
-                    <span>Android SMM Panel App + Website included</span>
+                    <span>Android Ludo Game App + Website included</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2

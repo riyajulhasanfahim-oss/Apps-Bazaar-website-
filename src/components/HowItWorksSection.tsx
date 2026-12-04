@@ -17,7 +17,7 @@ export const HowItWorksSection: React.FC = () => {
             How Apps Bazaar Gets You Live
           </h2>
           <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#4A5275]">
-            From selecting your package to launching your own SMM Panel App and
+            From selecting your package to launching your own Ludo Game App and
             Website, the entire onboarding process stays straightforward.
           </p>
         </div>

@@ -47,7 +47,7 @@ const PROGRESS_STEPS = [
   {
     key: 'processing',
     label: 'Setting Up App',
-    description: 'Our team is configuring your SMM Panel App and Website.',
+    description: 'Our team is configuring your Ludo Game App and Website.',
   },
   {
     key: 'completed',
@@ -514,7 +514,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({
           {/* Secondary CTA */}
           <div className="text-center pt-2">
             <p className="text-xs sm:text-sm text-[#5E6588] mb-3">
-              Looking to launch a new SMM Panel App + Website?
+              Looking to launch a new Ludo Game App + Website?
             </p>
             <button
               type="button"

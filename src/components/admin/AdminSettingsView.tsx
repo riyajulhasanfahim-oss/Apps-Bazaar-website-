@@ -38,7 +38,7 @@ const TEMPLATE_FIELDS: {
   {
     key: 'orderProcessing',
     label: 'Order Processing Template',
-    helper: 'Sent while the team is actively configuring the SMM Panel App & Website.',
+    helper: 'Sent while the team is actively configuring the Ludo Game App & Website.',
   },
   {
     key: 'orderCompleted',

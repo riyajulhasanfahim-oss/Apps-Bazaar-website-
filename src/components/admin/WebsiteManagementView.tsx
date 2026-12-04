@@ -297,7 +297,7 @@ export const WebsiteManagementView: React.FC<WebsiteManagementViewProps> = ({
                 id="wm-announcement"
                 type="text"
                 maxLength={240}
-                placeholder="e.g., Special Offer: Fast 2–3 hour SMM Panel App + Website setup available today!"
+                placeholder="e.g., Special Offer: Fast 2–3 hour Ludo Game App + Website setup available today!"
                 value={form.announcementNotice}
                 onChange={(e) =>
                   updateField('announcementNotice', e.target.value)

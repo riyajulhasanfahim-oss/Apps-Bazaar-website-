@@ -75,9 +75,9 @@ export const StorefrontConfigProvider: React.FC<{ children: React.ReactNode }> =
   const value = useMemo<StorefrontConfigValue>(() => {
     const sourcePackages =
       packages.length > 0 ? packages : DEFAULT_MANAGED_PACKAGES;
-    // Enforce single ৳1,400 plan on the public storefront
+    // Enforce single ৳3,000 plan on the public storefront
     const singlePlan =
-      sourcePackages.find((p) => p.priceAmount === 1400) ??
+      sourcePackages.find((p) => p.priceAmount === 3000) ??
       sourcePackages.find((p) => p.id === 'starter-smm-bundle') ??
       sourcePackages.find((p) => p.featured) ??
       sourcePackages[0];

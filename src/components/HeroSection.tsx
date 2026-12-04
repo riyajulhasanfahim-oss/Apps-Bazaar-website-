@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Headphones,
   Layers,
-  Play,
   ShieldCheck,
   ShoppingCart,
   Smartphone,
@@ -23,8 +22,8 @@ interface HeroSectionProps {
   onBuyNow: (selection: PackageSelection) => void;
 }
 
-const HERO_PHONE_SCREEN_ASSET =
-  '/assets/aistudio/file_00000000db848211af5bc018f3a4ab3f_1272eff2.png';
+const HERO_SHOWCASE_ASSET =
+  '/assets/aistudio/file_0000000071f082118d6234ff972533ac_615cb774.png';
 
 const BENEFIT_ICONS = [Zap, ShieldCheck, Sparkles, Headphones, Layers, Smartphone];
 
@@ -104,7 +103,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyNow }) => {
 
             <p className="mt-3 sm:mt-4 max-w-lg text-[15px] sm:text-lg leading-snug text-[#3B4266]">
               {websiteConfig.heroDescription.length > 95
-                ? 'Fast, secure SMM Panel Android App & Website — ready to launch.'
+                ? 'Online Multiplayer Ludo Game App & Website — ready to launch.'
                 : websiteConfig.heroDescription}
             </p>
 
@@ -124,7 +123,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyNow }) => {
               ))}
             </ul>
 
-            {/* Old Price ৳3,000 Strikethrough -> Now Only ৳1,400 */}
+            {/* Old Price ৳5,000 Strikethrough -> Now Only ৳3,000 */}
             <div className="mt-5 sm:mt-6 inline-flex flex-wrap items-center gap-3 sm:gap-5 rounded-2xl bg-gradient-to-r from-[#B80052] via-[#E60067] to-[#FF2485] px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-[0_16px_34px_-16px_rgba(230,0,103,0.6)]">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-white/80">
@@ -144,11 +143,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyNow }) => {
                 </p>
               </div>
               <span className="ml-1 rounded-xl bg-[#FFC700] px-2.5 py-1 font-display text-xs font-extrabold text-[#0D1438] leading-tight">
-                53% OFF
+                40% OFF
               </span>
             </div>
 
-            {/* CTA Buttons */}
+            {/* Primary CTA Button */}
             <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-3.5">
               <button
                 type="button"
@@ -160,37 +159,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyNow }) => {
                     source: 'Hero Primary CTA',
                   })
                 }
-                className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full pink-cta-gradient px-6 sm:px-7 py-3.5 text-base font-bold text-white glow-pink transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E60067]"
+                className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full pink-cta-gradient px-7 sm:px-8 py-3.5 text-base font-bold text-white glow-pink transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E60067]"
               >
                 <ShoppingCart className="w-5 h-5" aria-hidden="true" />
-                <span>Buy Now &mdash; {startingPriceFormatted}</span>
+                <span>Advance Now &mdash; {startingPriceFormatted}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
-
-              <a
-                href="https://appsbazaar.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-[#E60067]/25 bg-white px-6 sm:px-7 py-3.5 text-base font-bold text-[#0D1438] shadow-sm transition-all duration-150 hover:border-[#E60067] hover:bg-[#FFF5FA] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E60067]"
-              >
-                <Play
-                  className="w-4 h-4 fill-[#E60067] text-[#E60067]"
-                  aria-hidden="true"
-                />
-                <span>Live Demo</span>
-              </a>
             </div>
           </motion.div>
 
-          {/* Right Column: Interactive Smartphone Mockup */}
+          {/* Right Column: Uploaded App Showcase Design */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[306px] sm:max-w-[350px]">
-              {/* Signature sweeping pink ribbon accent behind smartphone */}
+            <div className="relative w-full max-w-[360px] sm:max-w-[430px]">
+              {/* Signature sweeping pink ribbon accent behind showcase */}
               <div
                 className="pointer-events-none absolute -inset-x-6 top-1/2 -translate-y-1/2 h-44 rounded-full bg-gradient-to-r from-[#FF2485]/25 via-[#E60067]/30 to-[#FF6BB0]/25 blur-2xl"
                 aria-hidden="true"
@@ -217,13 +203,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyNow }) => {
                 />
               </svg>
 
-              {/* Smartphone Hardware Frame */}
-              <div className="relative mx-auto rounded-[42px] bg-[#0D1438] p-2.5 sm:p-3 shadow-[0_32px_70px_-20px_rgba(13,20,56,0.45)] ring-1 ring-white/20">
-                {/* Inner Screen displaying uploaded Apps Bazaar mobile design */}
-                <div className="overflow-hidden rounded-[32px] bg-white">
+              {/* Framed Showcase Container */}
+              <div className="relative mx-auto rounded-3xl bg-[#0D1438] p-2 sm:p-2.5 shadow-[0_32px_70px_-20px_rgba(13,20,56,0.45)] ring-1 ring-white/20">
+                <div className="overflow-hidden rounded-[20px] bg-[#061439]">
                   <img
-                    src={HERO_PHONE_SCREEN_ASSET}
-                    alt={`${websiteConfig.websiteName} SMM Panel Mobile App Preview`}
+                    src={HERO_SHOWCASE_ASSET}
+                    alt={`${websiteConfig.websiteName} App Preview`}
                     className="block w-full h-auto"
                   />
                 </div>

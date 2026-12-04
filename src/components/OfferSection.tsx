@@ -44,7 +44,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onBuyNow }) => {
             </span>
           </h2>
           <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#4A5275]">
-            Branded Android App + SMM Panel Website in one simple plan.
+            Branded Android App + Multiplayer Ludo Website in one simple plan.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onBuyNow }) => {
             <div className="lg:col-span-5 p-5 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/12">
               <div>
                 <p className="text-xs font-semibold text-[#FF7AB6] tracking-wide">
-                  All-in-One Plan &middot; 53% OFF
+                  All-in-One Plan &middot; 40% OFF
                 </p>
                 <h3 className="mt-1.5 sm:mt-2 font-display text-xl sm:text-3xl font-extrabold leading-tight">
                   {featuredPackage.name}
@@ -119,7 +119,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onBuyNow }) => {
                   className="w-full min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full pink-cta-gradient px-6 py-3.5 sm:py-4 text-base font-bold text-white glow-pink transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC700]"
                 >
                   <ShoppingCart className="w-5 h-5" aria-hidden="true" />
-                  <span>Buy Now &mdash; {featuredPrice}</span>
+                  <span>Advance Now &mdash; {featuredPrice}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-white/70">

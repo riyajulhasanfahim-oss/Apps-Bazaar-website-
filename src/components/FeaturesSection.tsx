@@ -39,11 +39,12 @@ export const FeaturesSection: React.FC = () => {
             Core Capabilities
           </p>
           <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0D1438] [text-wrap:balance]">
-            Built to Make Your SMM Business Look and Feel Premium
+            Built to Make Your Ludo Game Platform Stand Out
           </h2>
           <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#4A5275] leading-relaxed">
-            Every detail of Apps Bazaar is crafted for speed, clarity, and
-            everyday commercial reliability on both Android and web.
+            Every detail of Apps Bazaar is crafted for smooth multiplayer
+            gameplay, Member &amp; Admin control, and reliability on Android and
+            web.
           </p>
         </div>
 

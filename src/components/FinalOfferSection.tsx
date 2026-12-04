@@ -35,7 +35,7 @@ export const FinalOfferSection: React.FC<FinalOfferSectionProps> = ({
             <div className="lg:col-span-5">
               <div className="inline-flex items-center gap-2 text-xs font-semibold text-white/90 mb-2.5 sm:mb-3">
                 <Gift className="w-4 h-4 text-[#FFC700] shrink-0" aria-hidden="true" />
-                <span>Limited Time Offer &middot; 53% OFF</span>
+                <span>Limited Time Offer &middot; 40% OFF</span>
               </div>
 
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight [text-wrap:balance]">
@@ -48,7 +48,7 @@ export const FinalOfferSection: React.FC<FinalOfferSectionProps> = ({
                 </span>
               </h2>
               <p className="mt-2 sm:mt-2.5 text-sm sm:text-[15px] text-white/90 leading-relaxed">
-                Complete branded Android App and SMM Panel Website ready to launch.
+                Complete branded Online Multiplayer Ludo App and Website ready to launch.
               </p>
             </div>
 
@@ -67,7 +67,7 @@ export const FinalOfferSection: React.FC<FinalOfferSectionProps> = ({
                     className="w-4 h-4 text-[#FFC700] shrink-0"
                     aria-hidden="true"
                   />
-                  <span>SMM Panel Included</span>
+                  <span>Member &amp; Admin Modes</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2
@@ -94,7 +94,7 @@ export const FinalOfferSection: React.FC<FinalOfferSectionProps> = ({
                 className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFC700] hover:bg-[#FFD43B] px-7 py-3.5 sm:py-4 text-base font-extrabold text-[#0D1438] shadow-[0_14px_30px_-10px_rgba(13,20,56,0.45)] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <ShoppingCart className="w-5 h-5" aria-hidden="true" />
-                <span>Buy Now {startingPriceFormatted}</span>
+                <span>Advance Now {startingPriceFormatted}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <p className="mt-3 flex items-center justify-center sm:justify-start gap-1.5 text-xs font-medium text-white/90">

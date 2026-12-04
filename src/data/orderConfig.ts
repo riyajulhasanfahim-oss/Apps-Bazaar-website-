@@ -11,8 +11,8 @@ export interface OrderPackage {
   recommended?: boolean;
 }
 
-export const OLD_PRICE_AMOUNT = 3000;
-export const OLD_PRICE_FORMATTED = '৳3,000';
+export const OLD_PRICE_AMOUNT = 5000;
+export const OLD_PRICE_FORMATTED = '৳5,000';
 
 export interface PaymentMethodConfig {
   id: PaymentMethodId;
@@ -29,18 +29,18 @@ export interface PaymentMethodConfig {
 export const ORDER_PACKAGES: OrderPackage[] = [
   {
     id: 'starter-smm-bundle',
-    name: 'SMM Panel App + Website',
+    name: 'Ludo Game App + Website',
     shortLabel: 'Complete Package',
     description:
-      'Complete branded Android SMM Panel App and matching responsive Website ready to launch your business.',
-    priceAmount: 1400,
-    oldPriceAmount: 3000,
+      'Complete branded Online Multiplayer Ludo Game App and matching responsive Website ready to launch.',
+    priceAmount: 3000,
+    oldPriceAmount: 5000,
     recommended: true,
     highlights: [
-      'Branded Android App + Responsive Website',
-      'Built-in SMM Panel user dashboard',
-      'Manual payment workflow setup',
-      '24/7 setup & launch support',
+      'Branded Multiplayer Ludo App + Website',
+      'Direct invite link play (no Room Code)',
+      'Member & Admin modes with full control',
+      'Wallet, bonus & game history reports',
     ],
   },
 ];

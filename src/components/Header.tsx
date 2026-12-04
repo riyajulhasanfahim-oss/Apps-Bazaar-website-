@@ -89,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({ onBuyNow, onTrackOrder }) => {
             className="hidden sm:inline-flex items-center gap-2 rounded-full pink-cta-gradient px-5 py-2.5 text-sm font-bold text-white glow-pink transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E60067]"
           >
             <ShoppingCart className="w-4 h-4" aria-hidden="true" />
-            <span>Buy Now</span>
+            <span>Advance Now</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
 
@@ -164,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({ onBuyNow, onTrackOrder }) => {
                     className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-full pink-cta-gradient px-6 py-3.5 text-base font-bold text-white glow-pink active:scale-[0.98] transition-transform cursor-pointer"
                   >
                     <ShoppingCart className="w-4 h-4" aria-hidden="true" />
-                    <span>Buy Now — {startingPriceFormatted}</span>
+                    <span>Advance Now — {startingPriceFormatted}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>

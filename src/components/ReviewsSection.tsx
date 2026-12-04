@@ -35,7 +35,7 @@ export const ReviewsSection: React.FC = () => {
               What Our Customers Say
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#575F82]">
-              Trusted by SMM panel owners and digital entrepreneurs across Bangladesh.
+              Trusted by app owners and digital entrepreneurs across Bangladesh.
             </p>
           </div>
 

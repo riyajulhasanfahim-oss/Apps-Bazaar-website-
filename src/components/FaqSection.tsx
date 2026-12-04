@@ -21,7 +21,7 @@ export const FaqSection: React.FC = () => {
             Clear Answers Before You Order
           </h2>
           <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#4A5275]">
-            Everything you should know about the Apps Bazaar SMM Panel App +
+            Everything you should know about the Apps Bazaar Ludo Game App +
             Website package, manual payment process, and delivery.
           </p>
         </div>
