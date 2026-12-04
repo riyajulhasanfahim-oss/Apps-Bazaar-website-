@@ -650,7 +650,7 @@ export const OrderCheckoutPage: React.FC<OrderCheckoutPageProps> = ({
                       <p className="text-xs font-medium text-[#2A3154] bg-white/85 rounded-lg px-3 py-2 border border-black/6">
                         Send Money{' '}
                         <strong className="font-extrabold text-[#E60067] tabular-nums">
-                          {formatBdt(selectedPackage.priceAmount)}
+                          ৳1,500
                         </strong>{' '}
                         to this number, then enter your Sender Number &amp;
                         TrxID below.
