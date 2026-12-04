@@ -185,10 +185,7 @@ function AppsBazaarRouter() {
             className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full pink-cta-gradient px-4 py-2 text-sm font-bold text-white glow-pink active:scale-[0.98] transition-transform cursor-pointer whitespace-nowrap"
           >
             <ShoppingCart className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>
-              Advance Now &mdash; ৳
-              {featuredPackage.priceAmount.toLocaleString('en-US')}
-            </span>
+            <span>Advance Now &mdash; ৳1,500</span>
           </button>
         </div>
       </div>

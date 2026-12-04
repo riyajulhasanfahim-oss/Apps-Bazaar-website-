@@ -119,7 +119,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onBuyNow }) => {
                   className="w-full min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full pink-cta-gradient px-6 py-3.5 sm:py-4 text-base font-bold text-white glow-pink transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC700]"
                 >
                   <ShoppingCart className="w-5 h-5" aria-hidden="true" />
-                  <span>Advance Now &mdash; {featuredPrice}</span>
+                  <span>Advance Now &mdash; ৳1,500</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-white/70">

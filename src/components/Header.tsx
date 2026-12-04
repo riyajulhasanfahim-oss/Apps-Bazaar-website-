@@ -164,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({ onBuyNow, onTrackOrder }) => {
                     className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-full pink-cta-gradient px-6 py-3.5 text-base font-bold text-white glow-pink active:scale-[0.98] transition-transform cursor-pointer"
                   >
                     <ShoppingCart className="w-4 h-4" aria-hidden="true" />
-                    <span>Advance Now — {startingPriceFormatted}</span>
+                    <span>Advance Now — ৳1,500</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>

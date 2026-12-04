@@ -94,7 +94,7 @@ export const FinalOfferSection: React.FC<FinalOfferSectionProps> = ({
                 className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFC700] hover:bg-[#FFD43B] px-7 py-3.5 sm:py-4 text-base font-extrabold text-[#0D1438] shadow-[0_14px_30px_-10px_rgba(13,20,56,0.45)] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <ShoppingCart className="w-5 h-5" aria-hidden="true" />
-                <span>Advance Now {startingPriceFormatted}</span>
+                <span>Advance Now ৳1,500</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <p className="mt-3 flex items-center justify-center sm:justify-start gap-1.5 text-xs font-medium text-white/90">

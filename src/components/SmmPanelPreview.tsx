@@ -150,7 +150,7 @@ export const SmmPanelPreview: React.FC<SmmPanelPreviewProps> = ({ onBuyNow }) =>
                 }
                 className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-full pink-cta-gradient px-7 py-3.5 text-sm sm:text-base font-bold text-white glow-pink transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E60067]"
               >
-                <span>Advance Now &mdash; {BRAND.startingPrice}</span>
+                <span>Advance Now &mdash; ৳1,500</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>

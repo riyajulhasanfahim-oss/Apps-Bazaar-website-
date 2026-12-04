@@ -162,7 +162,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyNow }) => {
                 className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2.5 rounded-full pink-cta-gradient px-7 sm:px-8 py-3.5 text-base font-bold text-white glow-pink transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E60067]"
               >
                 <ShoppingCart className="w-5 h-5" aria-hidden="true" />
-                <span>Advance Now &mdash; {startingPriceFormatted}</span>
+                <span>Advance Now &mdash; ৳1,500</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
